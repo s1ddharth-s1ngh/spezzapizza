@@ -247,6 +247,7 @@
 }
 
 .righe {
+  width: 36vw;
   max-width: 40rem;
   margin-top: clamp(1.5rem, 4.5svh, 3rem);
   border-bottom: 1px solid var(--filo);
@@ -365,6 +366,11 @@
   margin-top: 1rem;
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   line-height: 1.4;
+}
+
+/* Su due righe il titolo resta sulla parete e non copre l'hamburger */
+.burger h2 {
+  max-width: 4.5em;
 }
 
 /* La foto riempie lo schermo: i testi stanno sulla parete, già scura nello scatto */
@@ -637,6 +643,7 @@
   }
 
   .righe {
+    width: auto;
     margin-top: 1rem;
   }
 

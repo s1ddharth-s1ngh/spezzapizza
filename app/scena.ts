@@ -552,7 +552,7 @@ export async function creaScena(canvas: HTMLCanvasElement, titolo: string, carat
         larghezza,
         quadro,
         stretto ? 0 : -k.lato * larghezza * 0.2,
-        quadro * (stretto ? lerp(0.04, 0.15, via) : -lerp(0.035, k.scatola * (1 - k.chiudi) * 0.155, via)),
+        quadro * (stretto ? lerp(0.04, 0.15 - k.scatola * (1 - k.chiudi) * 0.05, via) : -lerp(0.035, k.scatola * (1 - k.chiudi) * 0.155, via)),
         larghezza,
         altezza,
       );
