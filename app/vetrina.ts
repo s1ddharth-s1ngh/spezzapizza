@@ -43,7 +43,7 @@ export async function creaVetrina(canvas: HTMLCanvasElement) {
     },
     disegna(p: number, mx: number, my: number, t: number) {
       const stretto = larghezza < altezza;
-      const distanza = stretto ? 3.55 / camera.aspect ** 0.9 : Math.max(4.15, 6.6 / camera.aspect);
+      const distanza = stretto ? Math.max(5.9, 3.55 / camera.aspect ** 0.9) : Math.max(4.15, 6.6 / camera.aspect);
       const meta = Math.tan(MathUtils.degToRad(14)) * distanza * camera.aspect;
       // Stessi tempi dei nomi, che seguono --avanti nel CSS.
       const avanti = MathUtils.clamp((p - 0.34) / 0.32, 0, 1);
