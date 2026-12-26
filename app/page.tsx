@@ -1,13 +1,10 @@
 import Image from "next/image";
-import carne from "./foto/burger-carne.webp";
-import formaggio from "./foto/burger-formaggio.webp";
-import paneSopra from "./foto/burger-pane-sopra.webp";
-import paneSotto from "./foto/burger-pane-sotto.webp";
 import gorgonzola from "./foto/gorgonzola-pere-3d.webp";
+import hamburger from "./foto/hamburger.jpg";
 import peperoncino from "./foto/peperoncino.webp";
 import tagliere from "./foto/tagliere.jpg";
 import vegetariana from "./foto/vegetariana-3d.webp";
-import { Palco, Vetrina } from "./palco";
+import { Palco } from "./palco";
 import s from "./page.module.css";
 import { ApertoOra, AvvisoFeste } from "./stato";
 
@@ -15,8 +12,6 @@ const TEL = "tel:+390175291452";
 const MAPPA =
   "https://www.google.com/maps/search/?api=1&query=Spezz%27A%20Pizza%2C%20Via%20Piave%2012%2C%2012037%20Saluzzo";
 const INSTAGRAM = "https://www.instagram.com/spezz_a_pizza/";
-
-const STRATI = "(orientation: portrait) 88vw, 76vh";
 
 export default function Home() {
   return (
@@ -75,63 +70,54 @@ export default function Home() {
         </div>
 
         <section id="pizze" className={s.pizze}>
-          <Vetrina>
-            <h2>Le pizze</h2>
-            <article className={s.piatto}>
-              <h3>
-                <span>Gorgonzola</span> <span>e pere</span>
-              </h3>
-              <Image src={gorgonzola} alt="Pizza gorgonzola e pere con uno spicchio staccato" sizes="(orientation: portrait) 110vw, 105vh" />
-            </article>
-            <article className={s.piatto}>
-              <h3>
-                <span>Vegetariana</span>
-              </h3>
+          <h2>Le pizze</h2>
+          <article className={s.vegetariana}>
+            <Image src={vegetariana} alt="Pizza vegetariana con una fetta staccata" sizes="(min-width: 800px) min(50vw, 900px), 100vw" />
+            <div>
+              <h3>Vegetariana</h3>
               <p>Pomodoro, mozzarella, verdure cotte e grana.</p>
-              <Image src={vegetariana} alt="Pizza vegetariana con zucchine, peperoni e cipolla rossa, uno spicchio staccato" sizes="(orientation: portrait) 110vw, 105vh" />
-            </article>
-          </Vetrina>
+            </div>
+          </article>
+          <article className={s.gorgonzola}>
+            <Image src={gorgonzola} alt="Pizza gorgonzola e pere con una fetta staccata" sizes="(min-width: 800px) min(54vw, 972px), 100vw" />
+            <h3>Gorgonzola e pere</h3>
+          </article>
           <div className={s.menu}>
-            <h3>Dal nostro menù</h3>
-            <ul>
-              <li>Vegetariana</li>
-              <li>Gorgonzola e pere</li>
-              <li>Quattro formaggi</li>
-            </ul>
-            <h3>D’autunno e d’inverno</h3>
-            <ul>
-              <li>Peperoni e bagna cauda</li>
-              <li>Fonduta e speck</li>
-              <li>Fonduta e funghi</li>
-              <li>Porri e salsiccia</li>
-            </ul>
+            <div>
+              <h3>Dal nostro menù</h3>
+              <ul>
+                <li>Vegetariana</li>
+                <li>Gorgonzola e pere</li>
+                <li>Quattro formaggi</li>
+              </ul>
+            </div>
+            <div>
+              <h3>D’autunno e d’inverno</h3>
+              <ul>
+                <li>Peperoni e bagna cauda</li>
+                <li>Fonduta e speck</li>
+                <li>Fonduta e funghi</li>
+                <li>Porri e salsiccia</li>
+              </ul>
+            </div>
           </div>
         </section>
 
         <section id="altro" className={s.altro}>
           <div className={s.burger}>
-            <div className={s.quadro}>
-              <h2>
-                <span>Non</span> <span>solo</span> <span>pizza</span>
-              </h2>
-              <div className={s.strati}>
-                <Image src={paneSotto} alt="" sizes={STRATI} />
-                <Image src={formaggio} alt="" sizes={STRATI} />
-                <Image src={carne} alt="" sizes={STRATI} />
-                <Image src={paneSopra} alt="" sizes={STRATI} />
-              </div>
-              <article>
-                <h3>Hamburger</h3>
-                <p>
-                  Fumante.
-                  <br />
-                  Da mordere a due mani.
-                </p>
-              </article>
-            </div>
+            <h2>Non solo pizza</h2>
+            <Image src={hamburger} alt="" sizes="(min-width: 800px) max(100vw, 150vh), 170vw" />
+            <article>
+              <h3>Hamburger</h3>
+              <p>
+                Fumante.
+                <br />
+                Da mordere a due mani.
+              </p>
+            </article>
           </div>
           <div className={s.taglieri}>
-            <Image src={tagliere} alt="" sizes="(orientation: portrait) 100vw, 70vw" />
+            <Image src={tagliere} alt="" sizes="(min-width: 800px) 54vw, 100vw" />
             <article>
               <h3>Taglieri</h3>
               <p>Salumi, formaggi e fritti per accendere l’aperitivo.</p>
