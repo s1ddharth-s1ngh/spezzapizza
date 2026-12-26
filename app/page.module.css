@@ -243,9 +243,11 @@
   overflow-x: clip;
 }
 
-/* Le due pizze stanno in diagonale: ognuna sale nello spazio lasciato libero da quella prima */
+/* Qui e in "Non solo pizza" i piatti stanno in diagonale: ognuno sale nello spazio lasciato libero da quello prima */
 .vegetariana,
-.gorgonzola {
+.gorgonzola,
+.burger,
+.taglieri {
   position: relative;
   display: grid;
   align-items: center;
@@ -257,7 +259,8 @@
   margin-top: calc(-11 * var(--u));
 }
 
-.vegetariana img {
+.vegetariana img,
+.burger img {
   order: 1;
 }
 
@@ -267,13 +270,17 @@
 }
 
 .vegetariana img,
-.gorgonzola img {
+.gorgonzola img,
+.burger img,
+.taglieri img {
   width: 100%;
   filter: drop-shadow(0 2.5rem 1.75rem rgb(60 4 2 / 0.55));
 }
 
 .vegetariana h3,
-.gorgonzola h3 {
+.gorgonzola h3,
+.burger h3,
+.taglieri h3 {
   font-size: clamp(3rem, 6.4vw, 7.25rem);
 }
 
@@ -282,15 +289,18 @@
   padding-bottom: calc(7 * var(--u)); /* il posto del peperoncino */
 }
 
-.vegetariana p {
+.vegetariana p,
+.burger p,
+.taglieri p {
   max-width: 17em;
   margin-top: 1.25rem;
   font-size: clamp(1.125rem, 1.6vw, 1.6rem);
   line-height: 1.35;
 }
 
-/* Un peperoncino infilato sotto la pizza */
-.gorgonzola::before {
+/* Un peperoncino infilato sotto il piatto */
+.gorgonzola::before,
+.taglieri::before {
   position: absolute;
   bottom: calc(-6 * var(--u));
   left: calc(41 * var(--u));
@@ -325,99 +335,54 @@
 
 /* Non solo pizza */
 
-/* Le foto larghe 100vw sporgono di quanto è larga la barra di scorrimento */
 .altro {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: -1px; /* o tra i due sfondi uguali resta una riga */
+  padding: clamp(6rem, 9vw, 10rem) var(--margine) clamp(5rem, 8vw, 9rem);
+  background: linear-gradient(var(--brace) 45%, var(--vino));
   overflow-x: clip;
 }
 
-.altro h3 {
-  font-size: clamp(2.75rem, 5.4vw, 5.75rem);
-}
-
-.altro article p {
-  max-width: 22rem;
-  margin-top: 1rem;
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-  line-height: 1.4;
-}
-
-/* Su due righe il titolo resta sulla parete e non copre l'hamburger */
-.burger h2 {
+.altro h2 {
   max-width: 4.5em;
 }
 
-/* La foto riempie lo schermo: i testi stanno sulla parete, già scura nello scatto */
 .burger {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 3.5rem;
-  min-height: max(48vw, min(100svh, 60vw)); /* in piedi la foto resta larga, o l'hamburger finirebbe sotto i testi */
-  padding: clamp(6rem, 8vw, 9rem) var(--margine) 11.5vw;
+  grid-template-columns: minmax(0, 1fr) calc(48 * var(--u));
+  margin-top: calc(-16 * var(--u));
 }
 
-.burger img {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 72% 100%;
+.burger > div {
+  padding-top: calc(16 * var(--u)); /* sotto il titolo, che è su due righe */
 }
 
 .taglieri {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 54vw;
-  grid-template-rows: 1fr auto;
-  gap: 4rem clamp(2.5rem, 5vw, 6rem);
-  padding-left: var(--margine);
+  grid-template-columns: calc(46 * var(--u)) minmax(0, 1fr);
+  margin-top: calc(-3 * var(--u));
 }
 
-.taglieri article {
-  padding-top: clamp(5rem, 8vw, 9rem);
-}
-
-.taglieri img {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  width: 100%;
-  height: 0; /* l'altezza la decidono i testi, non la foto */
-  min-height: 100%;
-  object-fit: cover;
+.taglieri::before {
+  bottom: calc(6 * var(--u));
+  left: calc(-1 * var(--u));
 }
 
 .resto {
-  grid-column: 1;
-  padding-bottom: clamp(4rem, 6vw, 7rem);
-}
-
-.resto > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: 1.1rem 1.2rem;
-  border-top: 1px solid var(--filo);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 3.5vw, 4rem) clamp(2rem, 4vw, 5rem);
+  margin-top: clamp(3.5rem, 4.5vw, 5rem);
 }
 
 .resto dt {
   font-family: var(--font-titoli), serif;
-  font-size: clamp(1.75rem, 2.2vw, 2.5rem);
-  line-height: 1.05;
+  font-size: clamp(2.1rem, 3.9vw, 4.4rem);
+  letter-spacing: -0.015em;
+  line-height: 1.14;
 }
 
 .resto dd {
   color: var(--cenere);
-}
-
-@media (max-width: 1100px) {
-  .resto > div {
-    flex-direction: column;
-  }
 }
 
 /* Orari e contatti */
@@ -538,14 +503,19 @@
 @supports (animation-timeline: view()) {
   .vegetariana img,
   .gorgonzola img,
+  .burger img,
+  .taglieri img,
   .gorgonzola::before,
+  .taglieri::before,
   .peperoncino {
     animation: ruota linear both;
     animation-timeline: view();
   }
 
   .vegetariana img,
-  .gorgonzola img {
+  .gorgonzola img,
+  .burger img,
+  .taglieri img {
     animation-name: dondola;
   }
 }
@@ -652,23 +622,29 @@
 @media (max-width: 799px) {
   .vegetariana,
   .gorgonzola,
-  .menu,
+  .burger,
   .taglieri,
+  .menu,
   .dove {
     display: flow-root;
   }
 
   .vegetariana,
-  .gorgonzola {
+  .gorgonzola,
+  .burger,
+  .taglieri {
     margin: 2rem 0 0;
   }
 
   .vegetariana img,
-  .gorgonzola img {
+  .gorgonzola img,
+  .burger img,
+  .taglieri img {
     margin-bottom: 1.5rem;
   }
 
-  .gorgonzola {
+  .gorgonzola,
+  .taglieri {
     margin-top: 4.5rem;
   }
 
@@ -688,36 +664,18 @@
     margin-top: 3rem;
   }
 
-  /* Sul telefono la foto sta fra il titolo e il testo, non dietro */
-  .burger {
-    display: block;
-    min-height: 0;
-    padding-bottom: 4rem;
+  .burger > div {
+    padding: 0;
   }
 
-  .burger img {
-    position: static;
-    width: 100vw;
-    max-width: none;
-    height: 112vw;
-    margin: 2.5rem calc(var(--margine) * -1) 2rem;
-    object-position: 74% 100%;
+  .taglieri::before {
+    top: 62vw;
+    bottom: auto;
+    width: 36vw;
   }
 
-  .taglieri {
-    padding-inline: var(--margine);
-  }
-
-  .taglieri img {
-    width: 100vw;
-    max-width: none;
-    height: 112vw;
-    min-height: 0;
-    margin-left: calc(var(--margine) * -1);
-  }
-
-  .taglieri article {
-    padding-block: 2rem 2.5rem;
+  .resto {
+    grid-template-columns: 1fr;
   }
 
   .dove > :nth-child(3) p {

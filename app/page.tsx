@@ -1,8 +1,8 @@
 import Image from "next/image";
 import gorgonzola from "./foto/gorgonzola-pere-3d.webp";
-import hamburger from "./foto/hamburger.jpg";
+import hamburger from "./foto/hamburger-ritaglio.webp";
 import peperoncino from "./foto/peperoncino.webp";
-import tagliere from "./foto/tagliere.jpg";
+import tagliere from "./foto/tagliere-ritaglio.webp";
 import vegetariana from "./foto/vegetariana-3d.webp";
 import { Palco } from "./palco";
 import s from "./page.module.css";
@@ -104,43 +104,43 @@ export default function Home() {
         </section>
 
         <section id="altro" className={s.altro}>
-          <div className={s.burger}>
-            <h2>Non solo pizza</h2>
-            <Image src={hamburger} alt="" sizes="(min-width: 800px) max(100vw, 150vh), 170vw" />
-            <article>
+          <h2>Non solo pizza</h2>
+          <article className={s.burger}>
+            <Image src={hamburger} alt="" sizes="(min-width: 800px) min(48vw, 864px), 100vw" />
+            <div>
               <h3>Hamburger</h3>
               <p>
                 Fumante.
                 <br />
                 Da mordere a due mani.
               </p>
-            </article>
-          </div>
-          <div className={s.taglieri}>
-            <Image src={tagliere} alt="" sizes="(min-width: 800px) 54vw, 100vw" />
-            <article>
+            </div>
+          </article>
+          <article className={s.taglieri}>
+            <Image src={tagliere} alt="" sizes="(min-width: 800px) min(46vw, 828px), 100vw" />
+            <div>
               <h3>Taglieri</h3>
               <p>Salumi, formaggi e fritti per accendere l’aperitivo.</p>
-            </article>
-            <dl className={s.resto}>
-              <div>
-                <dt>Focaccia farcita</dt>
-                <dd>Da dividere. Oppure no.</dd>
-              </div>
-              <div>
-                <dt>Arancini</dt>
-                <dd>Bollenti. Soffiaci sopra.</dd>
-              </div>
-              <div>
-                <dt>Dolci</dt>
-                <dd>Bombolone alla crema, meringata.</dd>
-              </div>
-              <div>
-                <dt>Caffè</dt>
-                <dd>Nero e bollente.</dd>
-              </div>
-            </dl>
-          </div>
+            </div>
+          </article>
+          <dl className={s.resto}>
+            <div>
+              <dt>Focaccia farcita</dt>
+              <dd>Da dividere. Oppure no.</dd>
+            </div>
+            <div>
+              <dt>Arancini</dt>
+              <dd>Bollenti. Soffiaci sopra.</dd>
+            </div>
+            <div>
+              <dt>Dolci</dt>
+              <dd>Bombolone alla crema, meringata.</dd>
+            </div>
+            <div>
+              <dt>Caffè</dt>
+              <dd>Nero e bollente.</dd>
+            </div>
+          </dl>
         </section>
 
         <section id="orari" className={s.contatti}>
