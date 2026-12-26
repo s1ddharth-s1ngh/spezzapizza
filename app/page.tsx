@@ -180,7 +180,7 @@ export default function Home() {
               </div>
               <div>
                 <dt>Dolci</dt>
-                <dd>Per spegnere il fuoco: bombolone alla crema, meringata.</dd>
+                <dd>Bombolone alla crema, meringata.</dd>
               </div>
               <div>
                 <dt>Caffè</dt>

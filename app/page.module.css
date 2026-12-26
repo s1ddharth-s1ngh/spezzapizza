@@ -357,6 +357,11 @@
 
 /* Non solo pizza */
 
+/* Le foto larghe 100vw sporgono di quanto è larga la barra di scorrimento */
+.altro {
+  overflow-x: clip;
+}
+
 .altro h3 {
   font-size: clamp(2.75rem, 5.4vw, 5.75rem);
 }
@@ -380,8 +385,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: max(100svh, 48vw);
-  padding: clamp(6rem, 8vw, 9rem) var(--margine) max(24svh, 11vw);
+  gap: 3.5rem;
+  min-height: max(48vw, min(100svh, 60vw)); /* in piedi la foto resta larga, o l'hamburger finirebbe sotto i testi */
+  padding: clamp(6rem, 8vw, 9rem) var(--margine) 11.5vw;
 }
 
 .burger img {
@@ -437,6 +443,13 @@
 
 .resto dd {
   color: var(--cenere);
+}
+
+@media (max-width: 1100px) {
+  .menu li,
+  .resto > div {
+    flex-direction: column;
+  }
 }
 
 /* Orari e contatti */
