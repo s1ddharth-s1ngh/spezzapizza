@@ -235,169 +235,321 @@
 
 /* Le pizze */
 
+/* Qui e in "Non solo pizza" testi, foto e spazi crescono insieme allo schermo, senza fermarsi: --m è l'1% del lato che comanda. */
+.pizze,
+.altro {
+  --m: min(1vw, 1.9svh);
+}
+
 .pizze {
-  padding-block: clamp(5rem, 8vw, 9rem);
-  background: var(--rosso);
+  background: linear-gradient(var(--rosso) 30%, var(--vino) 82%, var(--brace));
 }
 
-.pizze h2,
-.menu {
-  padding-inline: var(--margine);
+/* Blocchi alti più di uno schermo: il quadro resta fermo mentre si scorre */
+.sfilata {
+  position: relative;
+  height: 330svh;
 }
 
-/* Due foto alte uguali, da bordo a bordo: le larghezze seguono le proporzioni degli scatti */
-.banco {
-  display: grid;
-  grid-template-columns: 58fr 42fr;
-  margin-top: clamp(2.5rem, 4.5vw, 5rem);
+.quadro {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  height: 100svh;
+  overflow: clip;
 }
 
-.banco img {
+.tavola {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tavola canvas {
   width: 100%;
-  height: 40vw;
-  object-fit: cover;
+  height: 100%;
+  animation: appari 0.6s backwards;
 }
 
-.banco figcaption {
-  padding: 1rem 0 0 var(--margine);
-  font-size: 1rem;
+.sfilata h2 {
+  position: absolute;
+  bottom: 6svh;
+  left: var(--bordo);
+  z-index: 2;
+  font-size: max(2.75rem, 5.2 * var(--m));
 }
 
-.banco figure + figure figcaption {
-  padding-left: 0;
+/* --avanti va da 0 a 1 mentre una pizza lascia il posto all'altra: stessi tempi di vetrina.ts */
+.sfilata .quadro {
+  --avanti: clamp(0, (var(--calore, 0) - 0.34) / 0.32, 1);
 }
 
+/* I testi in basso si spengono subito, o passerebbero uno sull'altro */
+.sfilata h2,
+.piatto span + span {
+  opacity: calc(1 - var(--avanti) * 5);
+}
+
+.piatto p {
+  opacity: calc(var(--avanti) * 5 - 4);
+}
+
+.piatto {
+  --via: calc(var(--avanti) * -115vw);
+}
+
+.piatto + .piatto {
+  --via: calc((1 - var(--avanti)) * 115vw);
+}
+
+.piatto :is(span, p, img) {
+  position: absolute;
+  translate: var(--via);
+}
+
+/* Il nome sta dietro la pizza, il resto davanti */
+.piatto span {
+  font-size: min(18.6vw, 46svh);
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.piatto span:first-child {
+  top: 12.5svh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.piatto span + span {
+  right: var(--bordo);
+  bottom: 6svh;
+  z-index: 2;
+  font-size: min(11vw, 26svh);
+}
+
+.piatto p {
+  right: var(--bordo);
+  bottom: 6svh;
+  z-index: 2;
+  max-width: 12em;
+  font-family: var(--font-titoli), serif;
+  font-size: max(1.4rem, 2.3 * var(--m));
+  line-height: 1.15;
+  text-align: right;
+}
+
+.piatto img {
+  top: 58svh;
+  left: 50%;
+  width: min(105svh, 62vw);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.6s;
+}
+
+/* I piatti scorrono come una frase sola, con un peperoncino al posto delle virgole */
 .menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 4vw, 5rem);
-  margin-top: clamp(4rem, 7vw, 8rem);
+  padding: max(5rem, 9vw) var(--bordo) max(6rem, 11vw);
 }
 
 .menu h3 {
-  margin-bottom: 1.25rem;
-  font-family: var(--font-testo), sans-serif;
-  font-size: 1.125rem;
-  letter-spacing: 0;
+  margin-bottom: 0.5em;
+  color: var(--cenere);
+  font-size: max(1.5rem, 2.3vw);
+}
+
+.menu ul + h3 {
+  margin-top: max(4rem, 7vw);
 }
 
 .menu li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: 1.1rem 1.2rem;
-  border-top: 1px solid rgb(255 240 223 / 0.35);
+  display: inline-block; /* un piatto non si spezza a capo finché ci sta */
   font-family: var(--font-titoli), serif;
-  font-size: clamp(1.75rem, 2.5vw, 2.9rem);
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-size: max(2.9rem, 7.4vw);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
-.menu span {
-  font-family: var(--font-testo), sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0;
-  line-height: 1.4;
+.menu li:not(:last-child)::after {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.75em;
+  margin: 0 0.16em 0 0.22em;
+  background: url("./foto/peperoncino.webp") center / contain no-repeat;
+  vertical-align: -0.02em;
+  content: "";
 }
 
-/* Non solo pizza */
+.menu li:nth-child(even)::after {
+  scale: -1 1;
+}
 
-/* Le foto larghe 100vw sporgono di quanto è larga la barra di scorrimento */
+/* Non solo pizza: una scena sola, dal nero della brace */
+
 .altro {
-  overflow-x: clip;
+  background: var(--brace);
+}
+
+.burger {
+  height: 100svh;
+  view-timeline: --burger;
+}
+
+.burger .quadro {
+  background: radial-gradient(ellipse at 50% 56%, #b3200c, #5d0905 34%, var(--brace) 68%);
+}
+
+.burger h2 span {
+  position: absolute;
+  font-size: min(21vw, 46svh);
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.burger h2 span:first-child {
+  top: 13svh;
+  left: calc(var(--bordo) - 0.04em);
+}
+
+.burger h2 span:nth-child(2) {
+  top: 13svh;
+  right: var(--bordo);
+}
+
+/* Come nella testata: l'ultima parola passa davanti */
+.burger h2 span:last-child {
+  right: var(--bordo);
+  bottom: 8svh;
+  z-index: 2;
+}
+
+.strati {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  width: min(76svh, 54vw);
+  aspect-ratio: 1040 / 880;
+  translate: -50% -50%;
+}
+
+.strati img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1.2svh 1.6svh rgb(23 3 2 / 0.45));
+}
+
+.burger article {
+  position: absolute;
+  bottom: 6svh;
+  left: var(--bordo);
+  z-index: 2;
 }
 
 .altro h3 {
-  font-size: clamp(2.75rem, 5.4vw, 5.75rem);
+  font-size: max(2.5rem, 4.6 * var(--m));
 }
 
 .altro article p {
-  max-width: 22rem;
-  margin-top: 1rem;
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  margin-top: 1em;
+  font-size: max(1.125rem, 1.45 * var(--m));
   line-height: 1.4;
 }
 
-/* Su due righe il titolo resta sulla parete e non copre l'hamburger */
-.burger h2 {
-  max-width: 4.5em;
+/* Scorrendo l'hamburger si apre strato per strato */
+@supports (animation-timeline: view()) {
+  .burger {
+    height: 240svh;
+  }
+
+  .strati img {
+    animation: apri linear both;
+    animation-timeline: --burger;
+    animation-range: contain 0% contain 85%;
+  }
+
+  .strati img:nth-child(1) {
+    --su: 17%;
+  }
+
+  .strati img:nth-child(2) {
+    --su: 7%;
+    --storto: -1.5deg;
+  }
+
+  .strati img:nth-child(3) {
+    --su: -8%;
+    --storto: 2deg;
+  }
+
+  .strati img:nth-child(4) {
+    --su: -20%;
+    --storto: -4deg;
+  }
 }
 
-/* La foto riempie lo schermo: i testi stanno sulla parete, già scura nello scatto */
-.burger {
+@keyframes apri {
+  to {
+    transform: translateY(var(--su)) rotate(var(--storto, 0deg));
+  }
+}
+
+/* Il tagliere esce dal buio: la foto sfuma nel fondo su ogni lato */
+.taglieri {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 3.5rem;
-  min-height: max(48vw, min(100svh, 60vw)); /* in piedi la foto resta larga, o l'hamburger finirebbe sotto i testi */
-  padding: clamp(6rem, 8vw, 9rem) var(--margine) 11.5vw;
-}
-
-.burger img {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 72% 100%;
-}
-
-.taglieri {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 54vw;
-  grid-template-rows: 1fr auto;
-  gap: 4rem clamp(2.5rem, 5vw, 6rem);
-  padding-left: var(--margine);
-}
-
-.taglieri article {
-  padding-top: clamp(5rem, 8vw, 9rem);
+  gap: calc(5 * var(--m));
+  min-height: 62vw;
+  padding: 7vw var(--bordo) 8vw;
 }
 
 .taglieri img {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  width: 100%;
-  height: 0; /* l'altezza la decidono i testi, non la foto */
-  min-height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: 68vw;
+  height: 100%;
   object-fit: cover;
+  mask: linear-gradient(90deg, transparent, #000 42%), linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+.taglieri article {
+  max-width: 34vw;
+}
+
+.taglieri article h3 {
+  font-size: max(3.5rem, 9vw);
+}
+
+.taglieri article p {
+  font-size: max(1.125rem, 1.45vw);
 }
 
 .resto {
-  grid-column: 1;
-  padding-bottom: clamp(4rem, 6vw, 7rem);
-}
-
-.resto > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: 1.1rem 1.2rem;
-  border-top: 1px solid var(--filo);
+  display: grid;
+  gap: max(1.25rem, 1.8vw);
 }
 
 .resto dt {
   font-family: var(--font-titoli), serif;
-  font-size: clamp(1.75rem, 2.2vw, 2.5rem);
-  line-height: 1.05;
+  font-size: max(2rem, 3.6vw);
+  letter-spacing: -0.015em;
+  line-height: 1;
 }
 
 .resto dd {
+  margin-top: 0.3em;
   color: var(--cenere);
-}
-
-@media (max-width: 1100px) {
-  .menu li,
-  .resto > div {
-    flex-direction: column;
-  }
+  font-size: max(1.0625rem, 1.2vw);
 }
 
 /* Orari e contatti */
@@ -577,6 +729,87 @@
     font-size: min(29vw, 15.5svh);
   }
 
+  .sfilata h2 {
+    top: 13svh;
+    bottom: auto;
+    font-size: max(2rem, 5vw);
+  }
+
+  .piatto span:first-child {
+    top: 19svh;
+  }
+
+  .piatto span + span {
+    bottom: 9svh;
+    font-size: 22vw;
+  }
+
+  .piatto p {
+    right: auto;
+    left: var(--bordo);
+    bottom: 9svh;
+    font-size: max(1.75rem, 4.5vw);
+    text-align: left;
+  }
+
+  .piatto img {
+    top: 54svh;
+    width: 108vw;
+  }
+
+  .burger h2 span {
+    font-size: min(33vw, 20svh);
+  }
+
+  .burger h2 span:nth-child(2) {
+    top: calc(13svh + min(33vw, 20svh) * 0.78);
+  }
+
+  .burger h2 span:last-child {
+    bottom: 19svh;
+  }
+
+  .strati {
+    top: 53%;
+    width: min(88vw, 60svh);
+  }
+
+  .burger article {
+    bottom: 5svh;
+  }
+
+  .burger article p {
+    margin-top: 0.5em;
+  }
+
+  /* In piedi la foto sta sopra e i testi sotto */
+  .taglieri {
+    gap: 3rem;
+    padding: 92vw var(--bordo) 5rem;
+  }
+
+  .taglieri img {
+    width: 100%;
+    height: 112vw;
+    mask: linear-gradient(transparent, #000 14%, #000 62%, transparent);
+  }
+
+  .taglieri article {
+    max-width: none;
+  }
+
+  .taglieri article h3 {
+    font-size: 19vw;
+  }
+
+  .taglieri article p {
+    max-width: 30rem;
+  }
+
+  .resto {
+    gap: 1.75rem;
+  }
+
   .nome span:last-child {
     top: calc(46svh + var(--pizza) * 0.23);
     bottom: auto;
@@ -613,59 +846,8 @@
 }
 
 @media (max-width: 799px) {
-  .banco,
-  .menu,
-  .taglieri,
   .dove {
     display: flow-root;
-  }
-
-  .banco img {
-    height: 78vw;
-  }
-
-  .banco figure + figure {
-    margin-top: 2rem;
-  }
-
-  .banco figure + figure figcaption {
-    padding-left: var(--margine);
-  }
-
-  .menu > div + div {
-    margin-top: 3rem;
-  }
-
-  /* Sul telefono la foto sta fra il titolo e il testo, non dietro */
-  .burger {
-    display: block;
-    min-height: 0;
-    padding-bottom: 4rem;
-  }
-
-  .burger img {
-    position: static;
-    width: 100vw;
-    max-width: none;
-    height: 112vw;
-    margin: 2.5rem calc(var(--margine) * -1) 2rem;
-    object-position: 74% 100%;
-  }
-
-  .taglieri {
-    padding-inline: var(--margine);
-  }
-
-  .taglieri img {
-    width: 100vw;
-    max-width: none;
-    height: 112vw;
-    min-height: 0;
-    margin-left: calc(var(--margine) * -1);
-  }
-
-  .taglieri article {
-    padding-block: 2rem 2.5rem;
   }
 
   .dove > :nth-child(3) p {
@@ -705,6 +887,33 @@
   width: 100%;
 }
 
+/* Le pizze ferme: una sotto l'altra, ciascuna col suo nome */
+.sfilata.ferma {
+  position: static;
+  height: auto;
+}
+
+.ferma .quadro {
+  position: static;
+  height: auto;
+  padding-top: 14svh;
+}
+
+.ferma .piatto {
+  position: relative;
+  height: 100svh;
+}
+
+.ferma .piatto :is(span, p, img) {
+  translate: none;
+  opacity: 1;
+}
+
+.ferma h2 {
+  position: static;
+  padding-inline: var(--bordo);
+}
+
 .racconto:has(.ferma) .passo {
   height: auto;
   padding-block: 14svh;
@@ -719,5 +928,35 @@
   .passo {
     height: auto;
     padding-block: 14svh;
+  }
+
+  .sfilata {
+    position: static;
+    height: auto;
+  }
+
+  .sfilata .quadro {
+    position: static;
+    height: auto;
+    padding-top: 14svh;
+  }
+
+  .sfilata .piatto {
+    position: relative;
+    height: 100svh;
+  }
+
+  .sfilata .piatto :is(span, p, img) {
+    translate: none;
+    opacity: 1;
+  }
+
+  .sfilata h2 {
+    position: static;
+    padding-inline: var(--bordo);
+  }
+
+  .burger {
+    height: 100svh;
   }
 }
