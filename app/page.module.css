@@ -199,7 +199,7 @@
 }
 
 .passo {
-  --alto: 21svh;
+  --alto: 36svh;
   position: relative;
   z-index: 2;
   height: 133.4svh;
@@ -586,7 +586,7 @@
   }
 
   .passo {
-    --alto: 57svh;
+    --alto: 63svh;
     padding-bottom: 4svh;
   }
 
