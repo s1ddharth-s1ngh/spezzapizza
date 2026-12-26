@@ -50,64 +50,18 @@ export default function Home() {
             <div>
               <h2>Al taglio</h2>
               <p>Noi la spezziamo. Tu scegli il pezzo.</p>
-              <dl className={s.righe}>
-                <div>
-                  <dt>Pranzo</dt>
-                  <dd>11–15, tranne domenica e martedì</dd>
-                </div>
-                <div>
-                  <dt>Cena</dt>
-                  <dd>17–22, tranne martedì</dd>
-                </div>
-                <div>
-                  <dt>Pizze</dt>
-                  <dd>
-                    <a href="#pizze">Guarda i gusti</a>
-                  </dd>
-                </div>
-              </dl>
             </div>
           </section>
           <section className={`${s.passo} ${s.destra}`}>
             <div>
               <h2>Da asporto</h2>
               <p>Chiami, passi, la porti via che scotta.</p>
-              <dl className={s.righe}>
-                <div>
-                  <dt>Ordina</dt>
-                  <dd>
-                    <a href={TEL}>0175 291452</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Ritira</dt>
-                  <dd>
-                    <a href={MAPPA}>Via Piave 12, Saluzzo</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Adesso</dt>
-                  <dd>
-                    <ApertoOra className={s.stato} />
-                  </dd>
-                </div>
-              </dl>
             </div>
           </section>
           <section className={s.passo}>
             <div>
               <h2>A casa tua</h2>
               <p>Consegniamo anche a domicilio.</p>
-              <dl className={s.righe}>
-                <div>
-                  <dt>Consegna</dt>
-                  <dd>Zone e orari al telefono</dd>
-                </div>
-                <div>
-                  <dt>Tavolo</dt>
-                  <dd>Si prenota allo stesso numero</dd>
-                </div>
-              </dl>
               <a className={s.bottone} href={TEL}>
                 Chiama 0175 291452
               </a>

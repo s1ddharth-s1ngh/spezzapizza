@@ -79,23 +79,6 @@
   content: "";
 }
 
-/* Trama a peperoncini tono su tono, come la carta della scatola */
-.fondo::before,
-.pizze::before,
-.contatti::before {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: url("./foto/trama.svg") center / 15rem;
-  opacity: 0.032;
-  pointer-events: none;
-  content: "";
-}
-
-.fondo::before {
-  opacity: calc(min(1, var(--calore, 0) * 5) * 0.032);
-}
-
 .palco {
   z-index: 1;
 }
@@ -246,35 +229,6 @@
   line-height: 1.15;
 }
 
-.righe {
-  width: 36vw;
-  max-width: 40rem;
-  margin-top: clamp(1.5rem, 4.5svh, 3rem);
-  border-bottom: 1px solid var(--filo);
-}
-
-.righe > div {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  align-items: baseline;
-  padding-block: clamp(0.7rem, 1.7svh, 1.1rem);
-  border-top: 1px solid var(--filo);
-}
-
-.righe dt {
-  color: var(--cenere);
-}
-
-.righe dd {
-  font-size: clamp(1.125rem, 1.35vw, 1.5rem);
-  line-height: 1.25;
-}
-
-.righe .stato {
-  margin: 0;
-  color: inherit;
-}
-
 .passo .bottone {
   margin-top: 1.75rem;
 }
@@ -282,15 +236,8 @@
 /* Le pizze */
 
 .pizze {
-  position: relative;
-  isolation: isolate;
   padding-block: clamp(5rem, 8vw, 9rem);
   background: var(--rosso);
-}
-
-.pizze::before,
-.contatti::before {
-  z-index: -1;
 }
 
 .pizze h2,
@@ -653,16 +600,6 @@
 
   .passo > div > p {
     margin-top: 0.75rem;
-  }
-
-  .righe {
-    width: auto;
-    margin-top: 1rem;
-  }
-
-  .righe > div {
-    grid-template-columns: 5.5rem 1fr;
-    padding-block: 0.55rem;
   }
 
   .passo .bottone {

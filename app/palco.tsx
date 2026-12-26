@@ -5,8 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import poster from "./foto/pizza-poster.webp";
 import s from "./page.module.css";
 
-const NOME = "Spezz’ A Pizza";
-
 /** La pizza 3D che segue lo scorrimento. Senza WebGL o con movimento ridotto resta l'immagine ferma. */
 export function Palco() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,9 +20,7 @@ export function Palco() {
     let chiudi = () => {};
 
     import("./scena")
-      .then(({ creaScena }) =>
-        creaScena(canvas, NOME, getComputedStyle(palco).getPropertyValue("--font-titoli")),
-      )
+      .then(({ creaScena }) => creaScena(canvas))
       .then((scena) => {
         if (chiuso) return scena.distruggi();
 
