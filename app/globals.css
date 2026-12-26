@@ -1,0 +1,93 @@
+:root {
+  --brace: #170302;
+  --rosso: #b3140b;
+  --vino: #4f0806;
+  --filo: rgb(255 240 223 / 0.24); /* le righe sottili tra le voci */
+  --crema: #fff0df;
+  --cenere: #e8bfae;
+  --margine: max(clamp(1.25rem, 3.5vw, 4rem), (100vw - 1680px) / 2);
+  --bordo: max(1.25rem, 3.5vw); /* margine dei testi sopra la scena, che è a tutto schermo */
+  --u: min(1vw, 18px); /* 1% della larghezza, fermo quando il contenuto smette di crescere */
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--brace);
+  color: var(--crema);
+  font-family: var(--font-testo), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titoli), serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+}
+
+h2,
+p,
+dd,
+figcaption {
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(3.5rem, 9.2vw, 10rem);
+}
+
+ul,
+dl,
+dd {
+  padding: 0;
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crema);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

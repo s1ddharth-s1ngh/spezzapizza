@@ -1,0 +1,764 @@
+/* Barra */
+
+.barra {
+  position: fixed;
+  top: 0.9rem;
+  right: calc(var(--bordo) - 0.4rem);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: 0.35rem 0.35rem 0.35rem 1.5rem;
+  border-radius: 100px;
+  background: rgb(23 3 2 / 0.55);
+  font-size: 1rem;
+  backdrop-filter: blur(14px);
+}
+
+.barra nav {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.barra nav a {
+  padding-block: 0.65rem;
+  text-decoration: none;
+}
+
+.barra nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.bottone {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border-radius: 100px;
+  background: var(--crema);
+  color: #8d0e07;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.bottone:hover {
+  background: #fff;
+  color: var(--brace);
+}
+
+/* Racconto: la scena 3D resta ferma, i testi le scorrono dietro e davanti */
+
+.racconto {
+  position: relative;
+  isolation: isolate;
+  overflow: clip; /* il palco fissato sporgerebbe sotto, sopra le sezioni dopo */
+}
+
+.fondo,
+.palco {
+  position: sticky;
+  top: 0;
+  height: 100lvh; /* copre lo schermo anche quando il telefono nasconde la barra */
+  margin-bottom: -100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* --calore va da 0 a 1 con lo scorrimento (lo scrive palco.tsx): dalla brace al rosso pieno */
+.fondo {
+  z-index: -1;
+  background: radial-gradient(ellipse at 56% 46%, #a5130a, #4d0604 42%, var(--brace) 78%);
+}
+
+.fondo::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 58% 44%, #d7260f, var(--rosso) 64%);
+  opacity: calc((var(--calore, 0) - 0.6) * 3);
+  content: "";
+}
+
+/* Trama a peperoncini tono su tono, come la carta della scatola */
+.fondo::before,
+.pizze::before,
+.contatti::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("./foto/trama.svg") center / 15rem;
+  opacity: 0.032;
+  pointer-events: none;
+  content: "";
+}
+
+.fondo::before {
+  opacity: calc(min(1, var(--calore, 0) * 5) * 0.032);
+}
+
+.palco {
+  z-index: 1;
+}
+
+.palco img {
+  position: absolute;
+  top: 53.5svh;
+  left: calc(50% + 6vw);
+  width: min(100svh, 66.67vw);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.6s;
+}
+
+.palco canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: appari 0.6s backwards;
+}
+
+.viva img {
+  opacity: 0;
+}
+
+@keyframes appari {
+  from {
+    opacity: 0;
+  }
+}
+
+.testata {
+  position: relative;
+  height: 100svh;
+}
+
+.nome span {
+  position: absolute;
+  font-size: min(17.5vw, 34svh);
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.nome span:first-child {
+  top: 12svh;
+  left: calc(var(--bordo) - 0.05em);
+}
+
+.nome span:last-child {
+  right: var(--bordo);
+  bottom: 6svh;
+  z-index: 2;
+}
+
+/* L'apostrofo del nome è un peperoncino appeso, davanti alla scena */
+.apostrofo {
+  position: relative;
+  color: transparent;
+}
+
+.apostrofo::after {
+  position: absolute;
+  top: -0.02em;
+  left: -0.02em;
+  z-index: 2;
+  width: 0.44em;
+  aspect-ratio: 515 / 760;
+  background: url("./foto/apostrofo.webp") center / contain no-repeat;
+  transform-origin: 88% 2%;
+  animation: dondola 3.2s ease-in-out infinite alternate;
+  content: "";
+}
+
+@keyframes dondola {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 7deg;
+  }
+}
+
+.invito {
+  position: absolute;
+  bottom: 6svh;
+  left: var(--bordo);
+  z-index: 2;
+  max-width: 22rem;
+}
+
+.motto {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-titoli), serif;
+  font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.stato {
+  margin-top: 0.6rem;
+  color: var(--cenere);
+}
+
+.stato[data-aperto]::before {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background: #ff5b3d;
+  vertical-align: 0.1em;
+  content: "";
+}
+
+.stato[data-aperto="true"]::before {
+  background: #86d08f;
+}
+
+.passo {
+  --alto: 21svh;
+  position: relative;
+  z-index: 2;
+  height: 133.4svh;
+  padding: var(--alto) var(--bordo) 10svh;
+}
+
+.passo > div {
+  position: sticky;
+  top: var(--alto);
+  width: 42vw;
+}
+
+.passo h2 {
+  font-size: clamp(3.25rem, 8.2vw, 10rem);
+  white-space: nowrap;
+}
+
+.destra > div {
+  margin-left: auto;
+}
+
+.passo > div > p {
+  max-width: 17em;
+  margin-top: 1.5rem;
+  font-family: var(--font-titoli), serif;
+  font-size: clamp(1.4rem, 2.3vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.righe {
+  max-width: 40rem;
+  margin-top: clamp(1.5rem, 4.5svh, 3rem);
+  border-bottom: 1px solid var(--filo);
+}
+
+.righe > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: baseline;
+  padding-block: clamp(0.7rem, 1.7svh, 1.1rem);
+  border-top: 1px solid var(--filo);
+}
+
+.righe dt {
+  color: var(--cenere);
+}
+
+.righe dd {
+  font-size: clamp(1.125rem, 1.35vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.righe .stato {
+  margin: 0;
+  color: inherit;
+}
+
+.passo .bottone {
+  margin-top: 1.75rem;
+}
+
+/* Le pizze */
+
+.pizze {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(5rem, 8vw, 9rem);
+  background: var(--rosso);
+}
+
+.pizze::before,
+.contatti::before {
+  z-index: -1;
+}
+
+.pizze h2,
+.menu {
+  padding-inline: var(--margine);
+}
+
+/* Due foto alte uguali, da bordo a bordo: le larghezze seguono le proporzioni degli scatti */
+.banco {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  margin-top: clamp(2.5rem, 4.5vw, 5rem);
+}
+
+.banco img {
+  width: 100%;
+  height: 40vw;
+  object-fit: cover;
+}
+
+.banco figcaption {
+  padding: 1rem 0 0 var(--margine);
+  font-size: 1rem;
+}
+
+.banco figure + figure figcaption {
+  padding-left: 0;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 5rem);
+  margin-top: clamp(4rem, 7vw, 8rem);
+}
+
+.menu h3 {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-testo), sans-serif;
+  font-size: 1.125rem;
+  letter-spacing: 0;
+}
+
+.menu li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem 1.2rem;
+  border-top: 1px solid rgb(255 240 223 / 0.35);
+  font-family: var(--font-titoli), serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.9rem);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.menu span {
+  font-family: var(--font-testo), sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+/* Non solo pizza */
+
+.altro h3 {
+  font-size: clamp(2.75rem, 5.4vw, 5.75rem);
+}
+
+.altro article p {
+  max-width: 22rem;
+  margin-top: 1rem;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.4;
+}
+
+/* La foto riempie lo schermo: i testi stanno sulla parete, già scura nello scatto */
+.burger {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(100svh, 48vw);
+  padding: clamp(6rem, 8vw, 9rem) var(--margine) max(24svh, 11vw);
+}
+
+.burger img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 100%;
+}
+
+.taglieri {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54vw;
+  grid-template-rows: 1fr auto;
+  gap: 4rem clamp(2.5rem, 5vw, 6rem);
+  padding-left: var(--margine);
+}
+
+.taglieri article {
+  padding-top: clamp(5rem, 8vw, 9rem);
+}
+
+.taglieri img {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resto {
+  grid-column: 1;
+  padding-bottom: clamp(4rem, 6vw, 7rem);
+}
+
+.resto > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem 1.2rem;
+  border-top: 1px solid var(--filo);
+}
+
+.resto dt {
+  font-family: var(--font-titoli), serif;
+  font-size: clamp(1.75rem, 2.2vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.resto dd {
+  color: var(--cenere);
+}
+
+/* Orari e contatti */
+
+.contatti {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: clamp(5rem, 8vw, 9rem) var(--margine) clamp(2.5rem, 4vw, 4rem);
+  background: linear-gradient(var(--vino), #8f1009);
+}
+
+.contatti h2 {
+  max-width: 9em;
+}
+
+.dove {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2rem, 3vw, 3.5rem) 4vw;
+  margin-top: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+.dove > div {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--filo);
+}
+
+/* Orari a sinistra, dove e tavolo impilati al centro, a destra il peperoncino che indica il numero */
+.dove > :first-child {
+  grid-row: span 2;
+}
+
+.dove > :nth-child(3) {
+  grid-column: 2;
+}
+
+.peperoncino {
+  position: absolute;
+  right: calc(var(--margine) * -0.6);
+  bottom: calc(clamp(3rem, 6vw, 6rem) * -0.6);
+  width: min(34vw, 36rem);
+  pointer-events: none;
+  filter: drop-shadow(0 2rem 1.5rem rgb(60 4 2 / 0.5));
+}
+
+.contatti h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.75rem);
+}
+
+.contatti .stato {
+  margin: 0 0 1rem;
+  color: inherit;
+}
+
+.avviso {
+  max-width: 24rem;
+  margin-bottom: 1rem;
+}
+
+.orari > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--filo);
+}
+
+.orari dd {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dove address {
+  margin-bottom: 0.75rem;
+}
+
+.dove address,
+.orari,
+.dove > :nth-child(3) p {
+  font-size: clamp(1.125rem, 1.35vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.dove p {
+  max-width: 24rem;
+}
+
+.dove > :nth-child(3) p {
+  max-width: 19em;
+}
+
+.telefono {
+  display: block;
+  width: fit-content;
+  margin-top: clamp(2.5rem, 4vw, 4.5rem);
+  font-family: var(--font-titoli), serif;
+  font-size: min(16.4vw, 17.5rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.piede {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 2rem var(--margine);
+  font-size: 1rem;
+}
+
+/* Il peperoncino dei contatti ruota mentre entra in vista */
+
+@supports (animation-timeline: view()) {
+  .peperoncino {
+    animation: ruota linear both;
+    animation-timeline: view();
+  }
+}
+
+/* I testi si accendono e si spengono dove incrociano la scena, seguendo lo stesso --calore: un terzo per passo.
+   Senza la scena --calore non esiste, queste formule non valgono e i testi restano sempre visibili. */
+.invito {
+  opacity: calc((0.055 - var(--calore)) * 20);
+}
+
+.passo > div {
+  --qui: calc(var(--calore) - var(--passo, 0) / 3);
+  opacity: min((var(--qui) - 0.112) * 10.6, (0.408 - var(--qui)) * 16);
+}
+
+.passo + .passo {
+  --passo: 1;
+}
+
+.passo + .passo + .passo {
+  --passo: 2;
+}
+
+.passo:last-child > div {
+  opacity: calc((var(--qui) - 0.112) * 10);
+}
+
+/* Chi arriva con la tastiera deve vedere il testo ovunque si fermi la pagina */
+.passo:focus-within > div {
+  opacity: 1;
+}
+
+@keyframes ruota {
+  from {
+    transform: translateY(3rem) rotate(-16deg);
+  }
+  to {
+    transform: translateY(-3rem) rotate(12deg);
+  }
+}
+
+/* Telefono e schermi in piedi */
+
+@media (orientation: portrait) {
+  .testata,
+  .palco {
+    --pizza: min(109vw, 66.7svh);
+  }
+
+  .palco img {
+    top: 46svh;
+    left: 50%;
+    width: var(--pizza);
+  }
+
+  .nome span {
+    font-size: min(29vw, 15.5svh);
+  }
+
+  .nome span:last-child {
+    top: calc(46svh + var(--pizza) * 0.23);
+    bottom: auto;
+  }
+
+  .invito {
+    bottom: 3svh;
+  }
+
+  .passo {
+    --alto: 57svh;
+    padding-bottom: 4svh;
+  }
+
+  .passo:not(:last-child) > div {
+    opacity: min((var(--qui) - 0.112) * 10.6, (0.375 - var(--qui)) * 20);
+  }
+
+  .passo > div {
+    width: auto;
+  }
+
+  .passo > div > p {
+    margin-top: 0.75rem;
+  }
+
+  .righe {
+    margin-top: 1rem;
+  }
+
+  .righe > div {
+    grid-template-columns: 5.5rem 1fr;
+    padding-block: 0.55rem;
+  }
+
+  .passo .bottone {
+    margin-top: 1rem;
+  }
+
+  .destra > div {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 799px) {
+  .banco,
+  .menu,
+  .taglieri,
+  .dove {
+    display: flow-root;
+  }
+
+  .banco img {
+    height: 78vw;
+  }
+
+  .banco figure + figure {
+    margin-top: 2rem;
+  }
+
+  .banco figure + figure figcaption {
+    padding-left: var(--margine);
+  }
+
+  .menu > div + div {
+    margin-top: 3rem;
+  }
+
+  /* Sul telefono la foto sta fra il titolo e il testo, non dietro */
+  .burger {
+    display: block;
+    min-height: 0;
+    padding-bottom: 4rem;
+  }
+
+  .burger img {
+    position: static;
+    width: 100vw;
+    max-width: none;
+    height: 112vw;
+    margin: 2.5rem calc(var(--margine) * -1) 2rem;
+    object-position: 74% 100%;
+  }
+
+  .taglieri {
+    padding-inline: var(--margine);
+  }
+
+  .taglieri img {
+    width: 100vw;
+    max-width: none;
+    height: 112vw;
+    margin-left: calc(var(--margine) * -1);
+  }
+
+  .taglieri article {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .dove > :nth-child(3) p {
+    max-width: 24rem;
+  }
+
+  .dove > div + div {
+    margin-top: 3rem;
+  }
+
+  .peperoncino {
+    position: static;
+    width: min(82%, 28rem);
+    margin: 2rem -1.25rem -1.5rem auto;
+  }
+
+  .numero {
+    display: none;
+  }
+
+  .barra {
+    right: 0.75rem;
+    padding-left: 1.1rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .barra nav a[href="#altro"] {
+    display: none;
+  }
+}
+
+/* Senza scena 3D l'immagine resta nella testata e i passi diventano testi normali */
+
+.ferma {
+  position: absolute;
+  width: 100%;
+}
+
+.racconto:has(.ferma) .passo {
+  height: auto;
+  padding-block: 14svh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palco {
+    position: absolute;
+    width: 100%;
+  }
+
+  .passo {
+    height: auto;
+    padding-block: 14svh;
+  }
+}
