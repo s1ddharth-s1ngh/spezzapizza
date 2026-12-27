@@ -233,12 +233,30 @@
   margin-top: 1.75rem;
 }
 
+/* Le sezioni dopo la scena: più raccolte, tutte sulla stessa colonna larga 116 unità */
+
+.pizze,
+.chi,
+.altro,
+.contatti,
+.piede {
+  --u: min(0.7vw, 12.5px);
+  --lato: max(var(--margine), (100% - 116 * var(--u)) / 2);
+}
+
+.pizze h2,
+.chi h2,
+.altro h2,
+.contatti h2 {
+  font-size: max(2.75rem, 9.2 * var(--u));
+}
+
 /* Le pizze */
 
 .pizze {
   position: relative;
   isolation: isolate;
-  padding: clamp(6rem, 9vw, 10rem) var(--margine) clamp(5rem, 8vw, 9rem);
+  padding: max(5.5rem, 9 * var(--u)) var(--lato) max(3.5rem, 7 * var(--u));
   background: linear-gradient(var(--rosso) 55%, #8f1009);
   overflow-x: clip;
 }
@@ -256,7 +274,7 @@
 
 .vegetariana {
   grid-template-columns: minmax(0, 1fr) calc(50 * var(--u));
-  margin-top: calc(-11 * var(--u));
+  margin-top: calc(-8 * var(--u));
 }
 
 .vegetariana img,
@@ -266,13 +284,15 @@
 
 .gorgonzola {
   grid-template-columns: calc(54 * var(--u)) minmax(0, 1fr);
-  margin: calc(-8 * var(--u)) 0 0 calc(-3 * var(--u));
+  margin: max(-8 * var(--u), 6rem - 17.5 * var(--u)) 0 0 calc(-3 * var(--u)); /* sugli schermi stretti il testo sopra non si riduce: serve più spazio */
 }
 
 .vegetariana img,
 .gorgonzola img,
 .burger img,
 .taglieri img {
+  position: relative;
+  z-index: -1; /* l’ombra non deve scurire i testi */
   width: 100%;
   filter: drop-shadow(0 2.5rem 1.75rem rgb(60 4 2 / 0.55));
 }
@@ -281,7 +301,7 @@
 .gorgonzola h3,
 .burger h3,
 .taglieri h3 {
-  font-size: clamp(3rem, 6.4vw, 7.25rem);
+  font-size: max(2.25rem, 6.4 * var(--u));
 }
 
 .gorgonzola h3 {
@@ -293,8 +313,8 @@
 .burger p,
 .taglieri p {
   max-width: 17em;
-  margin-top: 1.25rem;
-  font-size: clamp(1.125rem, 1.6vw, 1.6rem);
+  margin-top: 1rem;
+  font-size: max(1.125rem, 1.6 * var(--u));
   line-height: 1.35;
 }
 
@@ -315,8 +335,8 @@
 .menu {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 4vw, 5rem);
-  margin-top: clamp(4rem, 8vw, 9rem);
+  gap: calc(4 * var(--u));
+  margin-top: calc(7 * var(--u));
 }
 
 .menu h3 {
@@ -328,9 +348,50 @@
 
 .menu li {
   font-family: var(--font-titoli), serif;
-  font-size: clamp(2.1rem, 3.9vw, 4.4rem);
+  font-size: max(1.6rem, 3.6 * var(--u));
   letter-spacing: -0.015em;
   line-height: 1.14;
+}
+
+/* Vincenzo: esce dal cerchio e finisce sul bordo della sezione dopo, come dietro un bancone */
+
+.chi {
+  display: grid;
+  grid-template-columns: calc(40 * var(--u)) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(7 * var(--u));
+  margin-top: -1px; /* o tra i due sfondi uguali resta una riga */
+  padding: calc(2 * var(--u)) var(--lato) 0;
+  background: #8f1009;
+}
+
+.ritratto {
+  position: relative;
+  order: -1;
+  overflow: clip;
+}
+
+.ritratto::before {
+  position: absolute;
+  top: 14.7%;
+  left: 1.7%;
+  width: 96.7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #e8391c, #b3140b 70%);
+  content: "";
+}
+
+.ritratto img {
+  position: relative;
+  width: 100%;
+}
+
+.chi p {
+  margin-top: 1rem;
+  font-family: var(--font-titoli), serif;
+  font-size: max(1.4rem, 2.9 * var(--u));
+  line-height: 1.2;
 }
 
 /* Non solo pizza */
@@ -339,7 +400,7 @@
   position: relative;
   isolation: isolate;
   margin-bottom: -1px; /* o tra i due sfondi uguali resta una riga */
-  padding: clamp(6rem, 9vw, 10rem) var(--margine) clamp(5rem, 8vw, 9rem);
+  padding: max(5.5rem, 9 * var(--u)) var(--lato) max(3.5rem, 7 * var(--u));
   background: linear-gradient(var(--brace) 45%, var(--vino));
   overflow-x: clip;
 }
@@ -359,7 +420,7 @@
 
 .taglieri {
   grid-template-columns: calc(46 * var(--u)) minmax(0, 1fr);
-  margin-top: calc(-3 * var(--u));
+  margin-top: max(-3 * var(--u), 6rem - 12.5 * var(--u));
 }
 
 .taglieri::before {
@@ -370,13 +431,13 @@
 .resto {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 3.5vw, 4rem) clamp(2rem, 4vw, 5rem);
-  margin-top: clamp(3.5rem, 4.5vw, 5rem);
+  gap: max(1.5rem, 3 * var(--u)) calc(4 * var(--u));
+  margin-top: max(2.5rem, 4.5 * var(--u));
 }
 
 .resto dt {
   font-family: var(--font-titoli), serif;
-  font-size: clamp(2.1rem, 3.9vw, 4.4rem);
+  font-size: max(1.6rem, 3.6 * var(--u));
   letter-spacing: -0.015em;
   line-height: 1.14;
 }
@@ -391,7 +452,7 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  padding: clamp(5rem, 8vw, 9rem) var(--margine) clamp(2.5rem, 4vw, 4rem);
+  padding: max(5.5rem, 7 * var(--u)) var(--lato) max(2rem, 4 * var(--u));
   background: linear-gradient(var(--vino), #8f1009);
 }
 
@@ -403,8 +464,8 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(2rem, 3vw, 3.5rem) 4vw;
-  margin-top: clamp(2.5rem, 4vw, 4.5rem);
+  gap: max(1.5rem, 3 * var(--u)) calc(5 * var(--u));
+  margin-top: max(2rem, 4 * var(--u));
 }
 
 .dove > div {
@@ -412,7 +473,7 @@
   border-top: 1px solid var(--filo);
 }
 
-/* Orari a sinistra, dove e tavolo impilati al centro, a destra il peperoncino che indica il numero */
+/* Orari a sinistra, dove e tavolo impilati al centro, a destra Vincenzo */
 .dove > :first-child {
   grid-row: span 2;
 }
@@ -421,18 +482,16 @@
   grid-column: 2;
 }
 
-.peperoncino {
+.saluto {
   position: absolute;
-  right: calc(var(--margine) * -0.6);
-  bottom: calc(clamp(3rem, 6vw, 6rem) * -0.6);
-  width: min(34vw, 36rem);
-  pointer-events: none;
-  filter: drop-shadow(0 2rem 1.5rem rgb(60 4 2 / 0.5));
+  right: var(--lato);
+  bottom: 0;
+  width: calc(28 * var(--u));
 }
 
 .contatti h3 {
   margin-bottom: 1rem;
-  font-size: clamp(1.75rem, 2.5vw, 2.75rem);
+  font-size: max(1.5rem, 2.5 * var(--u));
 }
 
 .contatti .stato {
@@ -480,9 +539,9 @@
 .telefono {
   display: block;
   width: fit-content;
-  margin-top: clamp(2.5rem, 4vw, 4.5rem);
+  margin-top: max(2rem, 4 * var(--u));
   font-family: var(--font-titoli), serif;
-  font-size: min(16.4vw, 17.5rem);
+  font-size: calc(14 * var(--u));
   letter-spacing: -0.03em;
   line-height: 0.95;
   text-decoration: none;
@@ -494,7 +553,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding: 2rem var(--margine);
+  padding: 2rem var(--lato);
   font-size: 1rem;
 }
 
@@ -506,8 +565,7 @@
   .burger img,
   .taglieri img,
   .gorgonzola::before,
-  .taglieri::before,
-  .peperoncino {
+  .taglieri::before {
     animation: ruota linear both;
     animation-timeline: view();
   }
@@ -620,11 +678,20 @@
 }
 
 @media (max-width: 799px) {
+  .pizze,
+  .chi,
+  .altro,
+  .contatti,
+  .piede {
+    --lato: var(--margine);
+  }
+
   .vegetariana,
   .gorgonzola,
   .burger,
   .taglieri,
   .menu,
+  .chi,
   .dove {
     display: flow-root;
   }
@@ -633,19 +700,25 @@
   .gorgonzola,
   .burger,
   .taglieri {
-    margin: 2rem 0 0;
+    margin: 1rem 0 0;
   }
 
   .vegetariana img,
   .gorgonzola img,
   .burger img,
   .taglieri img {
-    margin-bottom: 1.5rem;
+    width: 72%;
+    margin-bottom: 1rem;
+  }
+
+  .vegetariana img,
+  .burger img {
+    margin-left: auto;
   }
 
   .gorgonzola,
   .taglieri {
-    margin-top: 4.5rem;
+    margin-top: 3rem;
   }
 
   .gorgonzola h3 {
@@ -653,15 +726,23 @@
   }
 
   .gorgonzola::before {
-    top: -15vw;
+    top: 26vw;
     bottom: auto;
-    left: -6vw;
-    width: 36vw;
-    scale: -1 1;
+    left: 68vw;
+    width: 26vw;
+  }
+
+  .menu {
+    margin-top: 3rem;
   }
 
   .menu > div + div {
-    margin-top: 3rem;
+    margin-top: 2rem;
+  }
+
+  .ritratto {
+    width: 78%;
+    margin: 1.5rem auto 0;
   }
 
   .burger > div {
@@ -669,9 +750,10 @@
   }
 
   .taglieri::before {
-    top: 62vw;
+    top: 26vw;
     bottom: auto;
-    width: 36vw;
+    left: 68vw;
+    width: 26vw;
   }
 
   .resto {
@@ -683,13 +765,21 @@
   }
 
   .dove > div + div {
-    margin-top: 3rem;
+    margin-top: 2rem;
   }
 
-  .peperoncino {
+  .contatti {
+    padding-bottom: 0;
+  }
+
+  .telefono {
+    font-size: 13vw;
+  }
+
+  .saluto {
     position: static;
-    width: min(82%, 28rem);
-    margin: 2rem -1.25rem -1.5rem auto;
+    width: 56%;
+    margin: 2rem auto 0;
   }
 
   .numero {

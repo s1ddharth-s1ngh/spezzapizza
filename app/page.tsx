@@ -1,9 +1,10 @@
 import Image from "next/image";
 import gorgonzola from "./foto/gorgonzola-pere-3d.webp";
 import hamburger from "./foto/hamburger-ritaglio.webp";
-import peperoncino from "./foto/peperoncino.webp";
 import tagliere from "./foto/tagliere-ritaglio.webp";
 import vegetariana from "./foto/vegetariana-3d.webp";
+import vincenzoPizza from "./foto/vincenzo-pizza.webp";
+import vincenzoSaluto from "./foto/vincenzo-saluto.webp";
 import { Palco } from "./palco";
 import s from "./page.module.css";
 import { ApertoOra, AvvisoFeste } from "./stato";
@@ -72,14 +73,14 @@ export default function Home() {
         <section id="pizze" className={s.pizze}>
           <h2>Le pizze</h2>
           <article className={s.vegetariana}>
-            <Image src={vegetariana} alt="Pizza vegetariana con una fetta staccata" sizes="(min-width: 800px) min(50vw, 900px), 100vw" />
+            <Image src={vegetariana} alt="Pizza vegetariana con una fetta staccata" sizes="(min-width: 800px) min(35vw, 625px), 72vw" />
             <div>
               <h3>Vegetariana</h3>
               <p>Pomodoro, mozzarella, verdure cotte e grana.</p>
             </div>
           </article>
           <article className={s.gorgonzola}>
-            <Image src={gorgonzola} alt="Pizza gorgonzola e pere con una fetta staccata" sizes="(min-width: 800px) min(54vw, 972px), 100vw" />
+            <Image src={gorgonzola} alt="Pizza gorgonzola e pere con una fetta staccata" sizes="(min-width: 800px) min(38vw, 675px), 72vw" />
             <h3>Gorgonzola e pere</h3>
           </article>
           <div className={s.menu}>
@@ -103,10 +104,23 @@ export default function Home() {
           </div>
         </section>
 
+        <section className={s.chi}>
+          <div>
+            <h2>Vincenzo</h2>
+            <p>
+              Ci mette la faccia.
+              <br />E le mani in pasta, dal 2018.
+            </p>
+          </div>
+          <div className={s.ritratto}>
+            <Image src={vincenzoPizza} alt="Vincenzo con una pizza appena sfornata" sizes="(min-width: 800px) min(28vw, 500px), 78vw" />
+          </div>
+        </section>
+
         <section id="altro" className={s.altro}>
           <h2>Non solo pizza</h2>
           <article className={s.burger}>
-            <Image src={hamburger} alt="" sizes="(min-width: 800px) min(48vw, 864px), 100vw" />
+            <Image src={hamburger} alt="" sizes="(min-width: 800px) min(34vw, 600px), 72vw" />
             <div>
               <h3>Hamburger</h3>
               <p>
@@ -117,7 +131,7 @@ export default function Home() {
             </div>
           </article>
           <article className={s.taglieri}>
-            <Image src={tagliere} alt="" sizes="(min-width: 800px) min(46vw, 828px), 100vw" />
+            <Image src={tagliere} alt="" sizes="(min-width: 800px) min(32vw, 575px), 72vw" />
             <div>
               <h3>Taglieri</h3>
               <p>Salumi, formaggi e fritti per accendere l’aperitivo.</p>
@@ -181,11 +195,11 @@ export default function Home() {
               <h3>Tavolo o consegna</h3>
               <p>Per prenotare o farti portare la pizza a casa, chiama.</p>
             </div>
-            <Image className={s.peperoncino} src={peperoncino} alt="" sizes="(min-width: 800px) 34vw, 82vw" />
           </div>
           <a className={s.telefono} href={TEL}>
             0175 291452
           </a>
+          <Image className={s.saluto} src={vincenzoSaluto} alt="Vincenzo sorride a mani giunte" sizes="(min-width: 800px) min(20vw, 350px), 56vw" />
         </section>
       </main>
 
